@@ -1,0 +1,78 @@
+Version: 2.126.927.0
+SemanticModel:
+  Name: Bihar Migration Analysis
+  Description: Interactive Migration Dashboard
+
+  Tables:
+    - Name: Migration_Data
+      Source: Bihar_Dis.csv
+
+  Pages:
+    - Name: Migration Dashboard
+      Layout: Grid
+      Visuals:
+        - Type: Card
+          Title: Total Migrants
+          Fields: [Total_migrants_persons]
+          Format: K
+
+        - Type: Card
+          Title: Avg Education Level
+          Fields: [Literate_persons / Total_migrants_persons]
+          Format: Percentage
+
+        - Type: Card
+          Title: Total Districts
+          Fields: [District]
+          Format: Count
+
+        - Type: Card
+          Title: Gender Ratio
+          Fields: [Total_migrants_females / Total_migrants_males]
+          Format: Decimal
+
+        - Type: BarChart
+          Title: Daily Migration Trend
+          Fields: [District, Total_migrants_persons]
+          Sort: Descending
+
+        - Type: LineChart
+          Title: Monthly Migration Trend
+          Fields: [Last_residence, Total_migrants_persons]
+          GroupBy: Month
+
+        - Type: DonutChart
+          Title: % of Migration by Education
+          Fields: [
+            Illiterate_persons,
+            Below_matric_persons,
+            Matric_persons,
+            Graduate_persons
+          ]
+
+        - Type: DonutChart
+          Title: % of Migration by Residence
+          Fields: [Residence, Total_migrants_persons]
+
+        - Type: BarChart
+          Title: Total Migrants by Category
+          Fields: [
+            District,
+            Total_migrants_persons,
+            Education_Level
+          ]
+          Sort: Descending
+          Top: 10
+
+      Filters:
+        - Field: District
+          Type: Dropdown
+        - Field: Age_group
+          Type: Slicer
+        - Field: Last_residence
+          Type: Dropdown
+
+      Theme:
+        Colors: ["#4B0082", "#9370DB", "#8A2BE2"]
+        Font: Segoe UI
+        Background: White

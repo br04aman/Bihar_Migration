@@ -1,0 +1,34 @@
+model: Bihar_Migration_Analysis {
+  tables: [
+    table Migration_Data {
+      sourceType: 'csv'
+      source: 'Bihar_Dis.csv'
+      partitions: [
+        partition Main {
+          mode: import
+          source: csv {
+            path: 'c:\\Users\\br04a\\Downloads\\Bihar\\Bihar_Dis.csv'
+          }
+        }
+      ]
+      columns: [
+        column District { dataType: string }
+        column Total_migrants_persons { dataType: int64 }
+        column Age_group { dataType: string }
+        column Last_residence { dataType: string }
+        column Education_level { dataType: string }
+        // Add other columns as per the CSV structure
+      ]
+    }
+  ]
+  measures: [
+    measure 'Total Migrants' {
+      expression: SUM(Migration_Data[Total_migrants_persons])
+    }
+    measure 'Migration Rate' {
+      expression: DIVIDE([Total Migrants], SUM(Migration_Data[Total_population])) // Assuming Total_population column exists
+    }
+  ]
+  // Add relationships, cultures, etc. if needed
+}
+// Note: This is a basic TMDL representation. Adjust paths and add details as necessary for full model definition.

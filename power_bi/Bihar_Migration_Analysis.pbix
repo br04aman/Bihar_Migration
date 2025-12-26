@@ -1,0 +1,117 @@
+Version: 2.126.927.0
+SaveFormat: PowerBIBinary
+
+[DataModelSchema]
+DataSources:
+  - Name: "Bihar_Migration_Data"
+    ConnectionString: "c:\Users\br04a\Downloads\Bihar\Bihar_Dis.csv"
+    Type: "CSV"
+
+Tables:
+  - Name: "Migration_Data"
+    Columns:
+      - Name: "District"
+        DataType: "String"
+
+        # Adding new visualizations from Jupyter notebooks
+        
+        # Migration Analysis
+        - Overall migration trends visualization
+        - Gender distribution charts
+        - Rural vs Urban migration patterns
+        - Age-wise migration analysis
+        - Education levels of migrants
+        
+        # District Analysis
+        - District-wise migration patterns
+        - Comparative district statistics
+        
+        # Education Analysis
+        - Education level distribution
+        - Technical education trends
+        - Literacy rate analysis
+        
+        # Seasonal Migration
+        - Temporal migration patterns
+        - Seasonal variation charts
+      - Name: "Total_migrants_persons"
+        DataType: "Int64"
+      - Name: "Age_group"
+        DataType: "String"
+      - Name: "Last_residence"
+        DataType: "String"
+      - Name: "Education_level"
+        DataType: "String"
+
+Measures:
+  - Name: "Total Migrants"
+    Expression: "SUM(Migration_Data[Total_migrants_persons])"
+  - Name: "Migration Rate"
+    Expression: "DIVIDE([Total Migrants], COUNTROWS(VALUES(Migration_Data[District])))"
+
+Visuals:
+  - Type: "Map"
+    Title: "District-wise Migration Distribution"
+    Fields:
+      - Field: "District"
+        Role: "Location"
+      - Field: "Total Migrants"
+        Role: "Size"
+
+  - Type: "Column Chart"
+    Title: "Top 10 Districts by Migration"
+    Fields:
+      - Field: "District"
+        Role: "Axis"
+      - Field: "Total Migrants"
+        Role: "Values"
+    TopN: 10
+
+  - Type: "Pie Chart"
+    Title: "Migration by Last Residence"
+    Fields:
+      - Field: "Last_residence"
+        Role: "Legend"
+      - Field: "Total Migrants"
+        Role: "Values"
+
+  - Type: "Stacked Bar Chart"
+    Title: "Age Group Distribution by District"
+    Fields:
+      - Field: "District"
+        Role: "Axis"
+      - Field: "Age_group"
+        Role: "Legend"
+      - Field: "Total Migrants"
+        Role: "Values"
+
+  - Type: "Matrix"
+    Title: "Education Level Analysis"
+    Fields:
+      - Field: "District"
+        Role: "Rows"
+      - Field: "Education_level"
+        Role: "Columns"
+      - Field: "Total Migrants"
+        Role: "Values"
+
+Filters:
+  - Table: "Migration_Data"
+    Column: "Age_group"
+    FilterType: "Basic"
+    Values: ["All ages"]
+    State: "Selected"
+
+Layout:
+  Type: "Grid"
+  Sections:
+    - Size: "1, 1"
+      Visual: "Map"
+    - Size: "1, 1"
+      Visual: "Column Chart"
+    - Size: "1, 1"
+      Visual: "Pie Chart"
+    - Size: "2, 1"
+      Visual: "Stacked Bar Chart"
+    - Size: "2, 1"
+      Visual: "Matrix"
